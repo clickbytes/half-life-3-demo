@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>The carbon clock</title>
+<script>
+(function () {
+  var d = document.documentElement, q = location.search, m = /[?&]theme=(dark|light)\b/.exec(q), t = m && m[1];
+  if (!t) { try { t = localStorage.getItem('hl3-theme'); } catch (e) { t = null; } }
+  if (t !== 'dark' && t !== 'light') t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  d.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <a class="skip" href="#clock" data-i18n="ui.skip">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -16,9 +26,15 @@
       <p class="subtitle" data-i18n="site.subtitle"></p>
       <p class="from" data-i18n="site.from"></p>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="pl" aria-pressed="false">PL</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="switches">
+      <div class="theme" role="group" aria-label="Theme" data-i18n-aria="ui.theme">
+        <button type="button" data-theme-set="dark" aria-pressed="false" data-i18n="ui.theme_dark">Dark</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="ui.theme_light">Light</button>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
   <nav class="wrap nav" aria-label="Sections">
@@ -80,6 +96,7 @@
     <div id="cand-cube" class="cube" hidden></div>
     <p id="cand-no3d" class="note" hidden></p>
     <div id="cand-list" class="panel" hidden></div>
+    <details id="census-all" class="panel"></details>
   </section>
 
   <section id="where" aria-labelledby="where-h">
@@ -150,9 +167,13 @@
 <script src="data/data.js"></script>
 <script src="js/texts.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/model.js"></script>
+<script src="js/card.js"></script>
+<script src="js/cosmos.js"></script>
 <script src="js/clock.js"></script>
 <script src="js/candidates.js"></script>
+<script src="js/census.js"></script>
 <script src="js/cube3d.js"></script>
 <script src="js/where.js"></script>
 <script src="js/beyond.js"></script>
