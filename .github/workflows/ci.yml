@@ -21,5 +21,7 @@ jobs:
         run: python -m unittest discover -s tests
       - name: JavaScript syntax
         run: for f in src/js/*.js; do node --check "$f"; done
+      - name: Banned phrases in texts
+        run: python scripts/check_texts.py
       - name: Build one-file pages
         run: python scripts/build.py --offline
