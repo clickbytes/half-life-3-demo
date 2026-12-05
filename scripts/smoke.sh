@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Headless browser smoke test: build dist, load it, click the first grid cell and the first
+# map site, fail on any page error. Usage: scripts/smoke.sh
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+python3 scripts/build.py
+
+BROWSER=""
+for b in chromium chromium-browser google-chrome google-chrome-stable; do
+  if command -v "$b" >/dev/null 2>&1; then BROWSER="$b"; break; fi
+done
+[ -n "$BROWSER" ] || { echo "smoke: no chromium or google-chrome found" >&2; exit 1; }
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+python3 - "$ROOT/dist/index.html" "$TMP/index.html" <<'PY'
+import sys
+html = open(sys.argv[1], encoding="utf-8").read()
+probe = r"""
+<pre id="smoke" hidden></pre>
+<script>
+(function () {
+  var errors = [], steps = {};
+  window.addEventListener('error', function (e) { errors.push('onerror: ' + e.message); });
+  window.addEventListener('unhandledrejection', function (e) { errors.push('rejection: ' + e.reason); });
+  var ce = console.error;
+  console.error = function () { errors.push('console.error: ' + [].slice.call(arguments).join(' ')); ce.apply(console, arguments); };
+  function done() {
+    document.getElementById('smoke').textContent = JSON.stringify({ errors: errors, steps: steps });
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var cell = document.querySelector('#cand-grid .cell:not([disabled])');
+        steps.cell = !!cell;
+        if (cell) cell.click();
+        steps.cellSelected = !!document.querySelector('#cand-grid .cell.sel');
+        var site = document.querySelector('#site-list button');
+        steps.site = !!site;
+        if (site) site.click();
+        var panel = document.getElementById('site-panel');
+        steps.sitePanel = !!panel && !panel.hidden;
+      } catch (e) { errors.push('probe: ' + e.message); }
+      setTimeout(done, 500);
+    }, 3000);
+  });
+})();
+</script>
+"""
+i = html.rindex("</body>")
+open(sys.argv[2], "w", encoding="utf-8").write(html[:i] + probe + html[i:])
+PY
+
+DOM="$("$BROWSER" --headless=new --no-sandbox --disable-gpu --use-gl=swiftshader \
+  --enable-unsafe-swiftshader --virtual-time-budget=15000 --dump-dom "file://$TMP/index.html" 2>/dev/null)"
+printf '%s' "$DOM" | python3 -c '
+import re, sys, json, html
+m = re.search(r"<pre id=\"smoke\"[^>]*>(.*?)</pre>", sys.stdin.read(), re.S)
+if not m or not m.group(1).strip():
+    sys.exit("smoke: no result written (page did not finish loading)")
+r = json.loads(html.unescape(m.group(1)))
+print("smoke:", json.dumps(r))
+need = ["cell", "cellSelected", "site", "sitePanel"]
+bad = [k for k in need if not r["steps"].get(k)]
+if r["errors"] or bad:
+    sys.exit("smoke: FAIL errors=%s missing=%s" % (r["errors"], bad))
+print("smoke: ok")
+'
