@@ -25,3 +25,9 @@ jobs:
         run: python scripts/check_texts.py
       - name: Build one-file pages
         run: python scripts/build.py --offline
+      - name: Spine (every class_id resolves to a census card)
+        run: |
+          python scripts/check_spine.py
+          python -m unittest discover tests
+      - name: Headless browser smoke test
+        run: bash scripts/smoke.sh
