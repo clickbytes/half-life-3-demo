@@ -92,7 +92,7 @@
   }
 
   function cssVar(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'currentColor';
   }
 
   function doiOf(s) {

@@ -20,7 +20,7 @@
       'census.title': 'All {n_rows} census rows', 'census.lead': 'The census has {n_rows} rows: {n_nature} natural structures and {n_outside} others. Every row opens a card.',
       'census.filter': 'Show', 'census.filter_all': 'All rows', 'census.filter_spine': 'Natural structures ({n})', 'census.filter_reason': '{label} ({n})',
       'census.cols.id': 'Class', 'census.cols.structure': 'Structure', 'census.cols.group': 'Setting group', 'census.cols.status': 'Status', 'census.cols.place': 'Place',
-      'ui.skip': 'Skip to content', 'ui.all': 'All', 'ui.filter_rel': 'Relation to life',
+      'ui.skip': 'Skip to content', 'ui.theme': 'Theme', 'ui.theme_dark': 'Dark', 'ui.theme_light': 'Light', 'ui.all': 'All', 'ui.filter_rel': 'Relation to life',
       'ui.filter_status': 'Radiocarbon status', 'ui.show_all': 'Show all', 'ui.show_top': 'Show top 15',
       'ui.life_limit': 'Detection limit for life', 'ui.group': 'Setting', 'ui.close_panel': 'Close',
       'ui.cell_classes': 'Classes in this cell', 'ui.no_classes': 'No classes in this cell.',
@@ -44,7 +44,7 @@
       'census.title': 'Wszystkie wiersze spisu ({n_rows})', 'census.lead': 'Spis ma {n_rows} wierszy: {n_nature} struktur naturalnych i {n_outside} innych. Każdy wiersz otwiera kartę.',
       'census.filter': 'Pokaż', 'census.filter_all': 'Wszystkie wiersze', 'census.filter_spine': 'Struktury naturalne ({n})', 'census.filter_reason': '{label} ({n})',
       'census.cols.id': 'Klasa', 'census.cols.structure': 'Struktura', 'census.cols.group': 'Grupa środowisk', 'census.cols.status': 'Status', 'census.cols.place': 'Miejsce',
-      'ui.skip': 'Przejdź do treści', 'ui.all': 'Wszystkie', 'ui.filter_rel': 'Związek z życiem',
+      'ui.skip': 'Przejdź do treści', 'ui.theme': 'Motyw', 'ui.theme_dark': 'Ciemny', 'ui.theme_light': 'Jasny', 'ui.all': 'Wszystkie', 'ui.filter_rel': 'Związek z życiem',
       'ui.filter_status': 'Status radiowęglowy', 'ui.show_all': 'Pokaż wszystkie', 'ui.show_top': 'Pokaż 15 pierwszych',
       'ui.life_limit': 'Granica wykrywalności życia', 'ui.group': 'Środowisko', 'ui.close_panel': 'Zamknij',
       'ui.cell_classes': 'Klasy w tej komórce', 'ui.no_classes': 'Brak klas w tej komórce.',
@@ -102,12 +102,14 @@
     document.title = title === 'site.title' ? 'The carbon clock' : title;
     var b = document.querySelectorAll('.lang button');
     for (i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-lang') === lang ? 'true' : 'false');
+    var g = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < g.length; i++) g[i].setAttribute('aria-label', t(g[i].getAttribute('data-i18n-aria')));
   }
 
   function set(l) {
     if (l !== 'pl' && l !== 'en') l = 'en';
     lang = l;
-    try { localStorage.setItem(KEY, l); } catch (e) { /* private mode */ }
+    try { if (!/[?&]lang=(pl|en)\b/.test(location.search)) localStorage.setItem(KEY, l); } catch (e) { /* private mode */ }
     apply();
     listeners.forEach(function (f) { try { f(l); } catch (e) { if (window.console) console.error(e); } });
   }
@@ -115,7 +117,8 @@
   function init() {
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) { /* ignore */ }
-    lang = saved || ((navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+    var q = /[?&]lang=(pl|en)\b/.exec(location.search);
+    lang = (q && q[1]) || saved || ((navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
     if (lang !== 'pl' && lang !== 'en') lang = 'en';
     var b = document.querySelectorAll('.lang button');
     for (var i = 0; i < b.length; i++) b[i].addEventListener('click', function (e) { set(e.currentTarget.getAttribute('data-lang')); });
