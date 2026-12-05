@@ -63,6 +63,28 @@ probe = r"""
         window.HL3.card.open('XX99');
         steps.unknownIgnored = document.querySelector('.backdrop').hidden;
         steps.indexRows = document.querySelectorAll('#census-table tbody tr').length === M.census.length;
+        // texts: in both languages, with a card open and a clocks row selected, no {placeholder}
+        // is left and no text key is shown raw
+        var keys = Object.keys((window.HL3_TEXTS && window.HL3_TEXTS.en) || {});
+        var leftovers = [];
+        ['en', 'pl'].forEach(function (l) {
+          window.HL3.i18n.set(l);
+          [inn, out].forEach(function (r) {
+            var row = document.querySelector('#windows .wrow');
+            if (!row) throw new Error(l + ' missing clock row');
+            row.focus();
+            row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+            if (!document.getElementById('windows-panel').textContent.trim()) throw new Error(l + ' empty clock panel');
+            window.HL3.card.open(r.class_id);
+            var text = document.body.innerText.replace(document.getElementById('smoke').textContent, '');
+            (text.match(/\{[a-z_][a-z0-9_]*\}/g) || []).forEach(function (m) { leftovers.push(l + ' ' + m); });
+            keys.forEach(function (k) { if (k.indexOf('.') > 0 && new RegExp('(^|\\s)' + k.replace(/\./g, '\\.') + '(\\s|$)').test(text)) leftovers.push(l + ' raw key ' + k); });
+            window.HL3.card.close();
+          });
+        });
+        window.HL3.i18n.set('en');
+        if (leftovers.length) errors.push('texts: ' + leftovers.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', '));
+        steps.textsResolved = leftovers.length === 0;
       } catch (e) { errors.push('probe: ' + e.message); }
       setTimeout(done, 500);
     }, 3000);
