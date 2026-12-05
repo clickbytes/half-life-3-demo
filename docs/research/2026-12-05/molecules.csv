@@ -1,0 +1,52 @@
+mol_id,name,road_step,role,census_class_ids,lab_record,pubchem_cid,smiles,connectivity_smiles,formula,mw,note
+carbon-dioxide,carbon dioxide,one-carbon,precursor,,C-0046 (reactant),280,C(=O)=O,C(=O)=O,CO2,44.009,Carbon source for the vent-mineral reactions; excluded from the one-carbon step by D-0004 definition
+carbon-monoxide,carbon monoxide,one-carbon,precursor,,D-0004 (named),281,[C-]#[O+],[C-]#[O+],CO,28.010,Named in D-0004 one-carbon step
+methane,methane,one-carbon,abiotic marker,DS03;DS14;DS20,C-0044; C-0046; C-0079,297,C,C,CH4,16.043,Lost City; isotopes fit abiotic formation but C-0079 notes a living rival
+hcn,hydrogen cyanide,one-carbon,precursor,SP23,C-0023; C-0067,768,C#N,C#N,CHN,27.025,Adenine holds the atoms of five HCN (C-0067)
+formaldehyde,formaldehyde,one-carbon,precursor,SP21;SP23,C-0043; C-0023; C-0067,712,C=O,C=O,CH2O,30.026,Found in Bennu samples (C-0043)
+formic-acid,formic acid (formate),one-carbon,abiotic marker,DS02;DS09,C-0046; C-0073,284,C(=O)O,C(=O)O,CH2O2,46.025,"Draw the acid; formate is the anion HCOO-. Lost City DS02, Kidd Creek C-0073"
+methanol,methanol,one-carbon,pool species,,C-0046,887,CO,CO,CH4O,32.042,Product with formate on vent minerals
+acetate,acetic acid (acetate),small-compounds,pool species,DS02;DS09;DS11,C-0047; C-0072,176,CC(=O)O,CC(=O)O,C2H4O2,60.05,Anion acetate in water; C-C bond made from CO2+H2 (C-0047)
+glycolaldehyde,glycolaldehyde,small-compounds,precursor,SP23,,756,C(C=O)O,C(C=O)O,C2H4O2,60.05,Formose-type mixtures (SP23); not named in a claim
+glyceraldehyde,glyceraldehyde,small-compounds,precursor,SP23,,751,C(C(C=O)O)O,C(C(C=O)O)O,C3H6O3,90.08,Racemic/unspecified in PubChem entry; formose sugar. Not named in a claim
+cyanamide,cyanamide,small-compounds,precursor,,,9864,C(#N)N,C(#N)N,CH2N2,42.040,Prebiotic nucleotide chemistry reagent; check against C-0049 (not named in title)
+urea,urea,small-compounds,precursor,,,1176,C(=O)(N)N,C(=O)(N)N,CH4N2O,60.056,Not named in a claim title
+pyruvate,pyruvic acid (pyruvate),small-compounds,building block,,C-0047; C-0051,1060,CC(=O)C(=O)O,CC(=O)C(=O)O,C3H4O3,88.06,Acid form drawn
+glycine,glycine,small-compounds,building block,SP03;SP09;SP11;SP12,C-0042; C-0067,750,C(C(=O)O)N,C(C(=O)O)N,C2H5NO2,75.07,Achiral amino acid
+alanine-L,L-alanine,small-compounds,building block,SP03;SP12,C-0042,5950,C[C@@H](C(=O)O)N,CC(C(=O)O)N,C3H7NO2,89.09,Chirality example; amino acids in Bennu (C-0042)
+alanine-D,D-alanine,small-compounds,building block,SP03,,71080,C[C@H](C(=O)O)N,CC(C(=O)O)N,C3H7NO2,89.09,"Chirality example, mirror of L-alanine"
+isovaline,isovaline (racemic),small-compounds,building block,SP03,,94744,CCC(C)(C(=O)O)N,CCC(C)(C(=O)O)N,C5H11NO2,117.15,Non-protein amino acid with no alpha H; meteorite enantiomer excess example; not named in claims
+aspartic-acid,aspartic acid,small-compounds,building block,SP03,,5960,C([C@@H](C(=O)O)N)C(=O)O,C(C(C(=O)O)N)C(=O)O,C4H7NO4,133.10,Not named in claim title
+serine,serine,small-compounds,building block,SP03,,5951,C([C@@H](C(=O)O)N)O,C(C(C(=O)O)N)O,C3H7NO3,105.09,Not named in claim title
+tyrosine-L,L-tyrosine,small-compounds,building block,DS05,C-0027,6057,C1=CC(=CC=C1C[C@@H](C(=O)O)N)O,C1=CC(=CC=C1CC(C(=O)O)N)O,C9H11NO3,181.19,"Aromatic amino acid at Atlantis Massif (C-0027); L-tyrosine chosen as example, the claim names the class not a compound"
+phenylalanine-L,L-phenylalanine,small-compounds,building block,DS05,C-0027,6140,C1=CC=C(C=C1)C[C@@H](C(=O)O)N,C1=CC=C(C=C1)CC(C(=O)O)N,C9H11NO2,165.19,"Aromatic amino acid example, as above"
+adenine,adenine,small-compounds,building block,SP03;SP12,C-0067; C-0042,190,C1=NC2=NC=NC(=C2N1)N,C1=NC2=NC=NC(=C2N1)N,C5H5N5,135.13,Five HCN by formula (C-0067)
+uracil,uracil,small-compounds,building block,SP11,,1174,C1=CNC(=O)NC1=O,C1=CNC(=O)NC1=O,C4H4N2O2,112.09,Found in Ryugu soluble organics (SP11)
+ribose,D-ribose,small-compounds,building block,SP23,C-0050; C-0067,10975657,C1[C@H]([C@H]([C@H](C(O1)O)O)O)O,C1C(C(C(C(O1)O)O)O)O,C5H10O5,150.13,Meteorite sugar (C-0050)
+deoxyribose,2-deoxy-D-ribose,small-compounds,building block,,,5460005,C(C=O)[C@@H]([C@@H](CO)O)O,C(C=O)C(C(CO)O)O,C5H10O4,134.13,Sugar of DNA
+ethane,ethane,small-compounds,abiotic marker,DS04;DS20,C-0045; C-0079,6324,CC,CC,C2H6,30.07,Lost City C2-C4
+propane,propane,small-compounds,abiotic marker,DS04;DS20,C-0045; C-0079,6334,CCC,CCC,C3H8,44.10,Lost City C2-C4
+butane,butane,small-compounds,abiotic marker,DS04;DS20,C-0045; C-0079,7843,CCCC,CCCC,C4H10,58.12,Lost City C2-C4
+decanoic-acid,decanoic acid,bodies,membrane,SP18;SP19,C-0056,2969,CCCCCCCCCC(=O)O,CCCCCCCCCC(=O)O,C10H20O2,172.26,Fatty-acid vesicle former (SP18)
+palmitic-acid,palmitic acid,chains,membrane,OC08;OC10,C-0023,985,CCCCCCCCCCCCCCCC(=O)O,CCCCCCCCCCCCCCCC(=O)O,C16H32O2,256.42,"Carbon share by formula, compared with methane (C-0023)"
+oleic-acid,oleic acid,bodies,membrane,SP18,C-0056,445639,CCCCCCCC/C=C\CCCCCCCC(=O)O,CCCCCCCCC=CCCCCCCCC(=O)O,C18H34O2,282.5,Isomeric SMILES carries the cis double bond
+isoprene,isoprene,chains,building block,,,6557,CC(=C)C=C,CC(=C)C=C,C5H8,68.12,Isoprenoid unit of archaeal lipids; not named in claims
+squalene,squalene,chains,biomarker,,,638072,CC(=CCC/C(=C/CC/C(=C/CC/C=C(/CC/C=C(/CCC=C(C)C)\C)\C)/C)/C)C,CC(=CCCC(=CCCC(=CCCC=C(C)CCC=C(C)CCC=C(C)C)C)C)C,C30H50,410.7,Large; precursor of hopanes/sterols
+phytane,phytane,chains,biomarker,DS21,,12523,CCC(C)CCCC(C)CCCC(C)CCCC(C)C,CCC(C)CCCC(C)CCCC(C)CCCC(C)C,C20H42,282.5,Isoprenoid alkane biomarker
+archaeol,archaeol,chains,biomarker,DS01;GP02,"C-0079 (archaeal lipids, by class)",446373,C[C@H](CCC[C@H](C)CCCC(C)C)CCC[C@@H](C)CCOC[C@@H](CO)OCC[C@H](C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C,CC(C)CCCC(C)CCCC(C)CCCC(C)CCOCC(CO)OCCC(C)CCCC(C)CCCC(C)CCCC(C)C,C43H88O3,653.2,Archaeal diether lipid at Lost City (DS01); check PubChem entry's stereo
+hopane,hopane,chains,biomarker,DS21,,10115,CC(C)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CCCC5(C)C)C)C)C)C,CC(C)C1CCC2(C1CCC3(C2CCC4C3(CCC5C4(CCCC5(C)C)C)C)C)C,C30H52,412.7,Pentacyclic triterpane biomarker; stereo drawing complex
+gdgt0,GDGT-0 (caldarchaeol),bodies,membrane,GP02,,5771745,C[C@H]1CCC[C@H](CCC[C@H](CCOC[C@H](OCC[C@@H](CCC[C@@H](CCC[C@@H](CCC[C@@H](CC[C@H](CCC[C@H](CCC[C@H](CCC[C@H](CCOC[C@H](OCC[C@@H](CCC[C@@H](CCC[C@@H](CCC[C@@H](CC[C@H](CCC1)C)C)C)C)C)CO)C)C)C)C)C)C)C)C)CO)C)C,CC1CCCC(CCCC(CCOCC(OCCC(CCCC(CCCC(CCCC(CCC(CCCC(CCCC(CCCC(CCOCC(OCCC(CCCC(CCCC(CCCC(CCC(CCC1)C)C)C)C)C)CO)C)C)C)C)C)C)C)C)CO)C)C,C86H172O6,1302.3,Archaeal tetraether membrane-spanning lipid; very large
+cholesterol,cholesterol,bodies,membrane,,,5997,C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C,CC(C)CCCC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C,C27H46O,386.7,Eukaryotic sterol; membrane lipid
+glucose,D-glucose,chains,polymer unit,,C-0017 (cellulose unit),5793,C([C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O)O)O,C(C1C(C(C(C(O1)O)O)O)O)O,C6H12O6,180.16,Cellulose repeat unit by formula (C-0017)
+cellobiose,cellobiose,chains,polymer unit,,C-0017,439178,C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](OC([C@@H]([C@H]2O)O)O)CO)O)O)O)O,C(C1C(C(C(C(O1)OC2C(OC(C(C2O)O)O)CO)O)O)O)O,C12H22O11,342.30,Cellulose dimer
+glcnac,N-acetyl-D-glucosamine,chains,polymer unit,OC11;OC19;GP04;GP11,,439174,CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](OC1O)CO)O)O,CC(=O)NC1C(C(C(OC1O)CO)O)O,C8H15NO6,221.21,Chitin monomer
+gly-gly,glycylglycine,chains,polymer unit,,C-0068,11163,C(C(=O)NCC(=O)O)N,C(C(=O)NCC(=O)O)N,C4H8N2O3,132.12,Glycine dimer in meteorites (C-0068)
+amp,adenosine 5'-monophosphate,chains,polymer unit,,C-0029; C-0059,6083,C1=NC(=C2C(=N1)N(C=N2)[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)O)O)O)N,C1=NC(=C2C(=N1)N(C=N2)C3C(C(C(O3)COP(=O)(O)O)O)O)N,C10H14N5O7P,347.22,Nucleotide; C-0029 uses triphosphates
+galacturonic-acid,D-galacturonic acid,chains,polymer unit,OC01;OC02,C-0017,439215,[C@@H]1([C@H]([C@H](OC([C@@H]1O)O)C(=O)O)O)O,C1(C(C(OC(C1O)O)C(=O)O)O)O,C6H10O7,194.14,Polygalacturonic acid unit (C-0017); acidic polysaccharide of gels/TEP
+naphthalene,naphthalene,small-compounds,abiotic marker,SP03;AT01;SP11,,931,C1=CC=C2C=CC=CC2=C1,C1=CC=C2C=CC=CC2=C1,C10H8,128.17,PAH; meteoritic and combustion
+phenanthrene,phenanthrene,small-compounds,abiotic marker,SP03;AT01;OC16,,995,C1=CC=C2C(=C1)C=CC3=CC=CC=C32,C1=CC=C2C(=C1)C=CC3=CC=CC=C32,C14H10,178.23,PAH
+mellitic-acid,mellitic acid,small-compounds,biomarker,OC16;FW17,,2334,C1(=C(C(=C(C(=C1C(=O)O)C(=O)O)C(=O)O)C(=O)O)C(=O)O)C(=O)O,C1(=C(C(=C(C(=C1C(=O)O)C(=O)O)C(=O)O)C(=O)O)C(=O)O)C(=O)O,C12H6O12,342.17,Benzenehexacarboxylic acid; black carbon molecular marker
+levoglucosan,levoglucosan,small-compounds,biomarker,AT01,,2724705,C1[C@@H]2[C@H]([C@@H]([C@H]([C@H](O1)O2)O)O)O,C1C2C(C(C(C(O1)O2)O)O)O,C6H10O5,162.14,"Biomass burning tracer; extra, from census component"
+dipicolinic-acid,dipicolinic acid,small-compounds,biomarker,DS12,,10367,C1=CC(=NC(=C1)C(=O)O)C(=O)O,C1=CC(=NC(=C1)C(=O)O)C(=O)O,C7H5NO4,167.12,"Endospore marker; extra, from census component"
+glycerol,glycerol,small-compounds,building block,SP18,,753,C(C(CO)O)O,C(C(CO)O)O,C3H8O3,92.09,Backbone of membrane lipids; extra
+co2-carbonate,carbonic acid,one-carbon,pool species,,,767,C(=O)(O)O,C(=O)(O)O,CH2O3,62.025,Carbonate pool; carbonate excluded from one-carbon by D-0004; extra
