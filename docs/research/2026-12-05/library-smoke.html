@@ -1,0 +1,18 @@
+<!doctype html><html><body>
+<svg id="m" width="300" height="200"></svg><div id="v" style="width:300px;height:200px;position:relative"></div><pre id="out"></pre>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/smiles-drawer@2.4.2/dist/smiles-drawer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js"></script>
+<script>
+var o=[];
+o.push('d3 '+(typeof d3)+' force '+(typeof d3.forceSimulation));
+o.push('SmilesDrawer '+(typeof SmilesDrawer)+' '+(SmilesDrawer && SmilesDrawer.SvgDrawer?'SvgDrawer':'-'));
+o.push('anime '+(typeof anime)+' scrollama '+(typeof scrollama)+' $3Dmol '+(typeof $3Dmol));
+try{ var sd=new SmilesDrawer.SvgDrawer({width:300,height:200});
+ SmilesDrawer.parse('NCC(=O)O', function(tree){ sd.draw(tree,'m','dark'); o.push('glycine drawn: svg children '+document.getElementById('m').childNodes.length); document.getElementById('out').textContent=o.join('\n'); }, function(e){o.push('parse error '+e); document.getElementById('out').textContent=o.join('\n');});
+}catch(e){o.push('draw error '+e)}
+try{ var viewer=$3Dmol.createViewer(document.getElementById('v'),{backgroundColor:'black'}); viewer.addModel('2\n\nO 0 0 0\nH 0 0.96 0\n','xyz'); viewer.setStyle({},{stick:{}}); viewer.render(); o.push('3Dmol viewer ok'); }catch(e){o.push('3Dmol error '+e)}
+document.getElementById('out').textContent=o.join('\n');
+</script></body></html>
