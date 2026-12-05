@@ -6,6 +6,22 @@
   var h = function () { return HL3.h.apply(null, arguments); };
   var $ = function (id) { return document.getElementById(id); };
 
+  // chapter 1 texts quote the radiocarbon half-lives; their numbers come from the 14C row of data/clocks.csv
+  function c14Row() {
+    var T = (window.HL3_DATA && window.HL3_DATA.tables && window.HL3_DATA.tables.clocks) || [];
+    for (var i = 0; i < T.length; i++) if (T[i].method_id === 'c14') return T[i];
+    return null;
+  }
+  function c14Var(k) {
+    return function () {
+      var r = c14Row(); if (!r) return null;
+      var c = c14Values(r);
+      if (k === 'tau_convention') return hlText({ value: Math.round(c.convention.value / Math.LN2), unc: '', unit: c.convention.unit });
+      return c[k] ? hlText(c[k]) : null;
+    };
+  }
+  if (HL3.i18n && HL3.i18n.vars) HL3.i18n.vars({ hl_shown: c14Var('shown'), hl_evaluation: c14Var('evaluation'), hl_convention: c14Var('convention'), tau_convention: c14Var('tau_convention') });
+
   var DMIN = 1 / 365.25, DMAX = 4.6e9;       // one day to the age of the Earth, in years
   var REF_YEAR = 2026;                       // calendar years are turned into ages against this year
   var BOMB_FROM = 1952;                      // start of the bomb-pulse window (137Cs row, Holmes 1998)
@@ -96,7 +112,13 @@
     });
     return out;
   }
-  function hlText(x) { return numFmt(x.value) + (x.unc ? ' ± ' + numFmt(+x.unc) : '') + ' ' + x.unit; }
+  function unitText(u, v) {
+    if (u !== 'y' && u !== 'yr') return u;
+    var form = 'other';
+    try { form = new Intl.PluralRules(HL3.i18n.lang()).select(v); } catch (e) { /* default form */ }
+    return t('unit.yr.' + form);
+  }
+  function hlText(x) { return numFmt(x.value) + (x.unc ? ' ± ' + numFmt(+x.unc) : '') + ' ' + unitText(x.unit, x.value); }
 
   // Radiocarbon: three published values. Shown 5,730; evaluation from the row; convention from the notes.
   function c14Values(r) {
