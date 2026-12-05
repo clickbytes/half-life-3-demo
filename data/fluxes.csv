@@ -1,0 +1,20 @@
+# rendered: false
+# Natural fluxes read from the figure graphic; status=approximate where the arrow direction or the label-to-arrow assignment is my interpretation of the drawing.
+from,to,flux,unit,source,reading_level,status
+atmosphere,vegetation,113,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+vegetation,atmosphere,111.1,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+volcanism,atmosphere,0.1,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+rock weathering,atmosphere,0.3,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+soils,rivers,2.5,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+rivers,surface ocean,0.8,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+freshwater,atmosphere,1.5,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+surface ocean,atmosphere,54.6,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+atmosphere,surface ocean,54.0,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,read
+surface ocean,marine biota,40,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+marine biota,surface ocean,27,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+surface ocean,intermediate+deep ocean,275,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+intermediate+deep ocean,surface ocean,264,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+marine biota,marine DOC,2.0,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+marine biota,intermediate+deep ocean,11.0,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+surface ocean,marine sediments (surface),2.0,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
+intermediate+deep ocean,marine sediments (surface),0.2,Pg C/yr,"Fig. 5.12 (p. 700), doi:10.1017/9781009157896.007 (pre-industrial natural fluxes, c.1750)",full-text,approximate
