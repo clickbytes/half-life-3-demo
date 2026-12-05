@@ -10,4 +10,4 @@ Every number on the page comes from a table of the lab at a pinned tag (`src/dat
 
 "Half-Life" is a trademark of Valve Corporation. This site and the research repositories are not affiliated with Valve; the name is a pun on radioactive half-life.
 
-Licence: not yet chosen by the author; until then all rights are reserved.
+Licence: texts and data CC-BY-4.0, code MIT (see [LICENSES/](LICENSES/)), as in the lab's research repositories. Third-party libraries: [LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md).
