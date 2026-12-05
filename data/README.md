@@ -28,3 +28,7 @@ comment line of the CSV:
 
 Such a table may contain any allowed `status`, but must never be read by the page. Lines starting
 with `#` are ignored as data. A missing column or a value outside the lists above always fails.
+
+## Notes on tables
+
+- `laser.csv`: Yeman et al. (Radiocarbon 62, 2020; online 2019; doi:10.1017/rdc.2019.139) was read at abstract level and gives no spot size or precision, so it is not a row. Welte et al. 2016 is carbonate, abstract level; Minamitani et al. 2023 is organic, full text.
