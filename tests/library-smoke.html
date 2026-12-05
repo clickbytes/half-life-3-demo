@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>library smoke test</title>
+</head>
+<body>
+<pre id="result"></pre>
+<script>
+  window.__smokeErrors = [];
+  window.onerror = function (message, source, lineno, colno, error) {
+    window.__smokeErrors.push(String(message) + ' at ' + source + ':' + lineno + ':' + colno);
+    return false;
+  };
+  // Resource load failures (missing <script> src) do not reach window.onerror; catch them here.
+  window.addEventListener('error', function (ev) {
+    if (ev && ev.target && ev.target !== window && ev.target.tagName === 'SCRIPT') {
+      window.__smokeErrors.push('failed to load script: ' + (ev.target.src || '(inline)'));
+    }
+  }, true);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+  (function () {
+    var checks = {
+      d3: typeof d3 === 'object',
+      'd3.forceSimulation': typeof d3 !== 'undefined' && typeof d3.forceSimulation === 'function',
+      topojson: typeof topojson === 'object',
+      'topojson.feature': typeof topojson !== 'undefined' && typeof topojson.feature === 'function',
+      THREE: typeof THREE === 'object',
+      'THREE.OrbitControls': typeof THREE !== 'undefined' && typeof THREE.OrbitControls === 'function'
+    };
+    var ok = true;
+    for (var k in checks) {
+      if (!checks[k]) ok = false;
+    }
+    var result = { ok: ok, checks: checks, errors: window.__smokeErrors };
+    if (result.errors.length) result.ok = false;
+    document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+  })();
+</script>
+</body>
+</html>

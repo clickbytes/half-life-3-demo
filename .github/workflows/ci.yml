@@ -21,3 +21,5 @@ jobs:
         run: for f in src/js/*.js; do node --check "$f"; done
       - name: Build one-file pages
         run: python scripts/build.py --offline
+      - name: Library smoke test (headless Chromium)
+        run: bash scripts/smoke_libs.sh
