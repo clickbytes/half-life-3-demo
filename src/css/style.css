@@ -174,3 +174,34 @@ img, svg, canvas { max-width: 100%; }
 #bomb-chart { position: relative; overflow: hidden; }
 .sr-only { white-space: normal; }
 .from{margin:.1rem 0 0;font-size:.8rem;opacity:.75}
+
+/* windows: clocks' windows (log axis). Pattern, not colour, separates the method types. */
+.wchart .wgrid { stroke: var(--line); stroke-width: 1; }
+.wchart .wtick, .wchart .wlab, .wchart .wname, .wchart .wbomb-label { font: 12px var(--font); fill: var(--muted); }
+.wchart .wname { fill: var(--fg); }
+.wchart .wname.strong { font-weight: 700; fill: var(--accent); }
+.wchart .wbomb-label { fill: var(--accent); }
+.wbomb { fill: var(--accent); fill-opacity: .08; }
+.wbar { stroke-width: 1.5; }
+.wbar-decay { fill: var(--muted); stroke: var(--muted); }
+.wbar-c14 { fill: var(--accent); stroke: var(--accent); }
+.wbar-marker { fill: none; stroke: var(--fg); }
+.wbar-other { fill: none; stroke: var(--fg); stroke-dasharray: 5 3; }
+.wbar-qual { fill: url(#w-hatch); stroke: var(--muted); stroke-dasharray: 2 3; }
+.wchart .whatch { stroke: var(--muted); stroke-width: 1; }
+.wcap { fill: var(--muted); }
+.wend { fill: none; stroke-width: 2.5; }
+.wc14end { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.whl { stroke: var(--fg); stroke-width: 2; fill: none; }
+.wchart .wrow { cursor: pointer; }
+.wchart .wrow:focus { outline: none; }
+.wchart .rowbg { fill: transparent; stroke: transparent; }
+.wchart .wrow:hover .rowbg, .wchart .wrow.sel .rowbg { fill: var(--accent); fill-opacity: .1; }
+.wchart .wrow:focus .rowbg { stroke: var(--accent); stroke-width: 2; }
+.wlegend .wsw { flex: none; }
+.wdetails { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.wdetails dt { color: var(--muted); }
+.wdetails dd { margin: 0; overflow-wrap: anywhere; }
+#windows-details { margin: 16px 0; }
+.wchart .wlab, .wchart .wname { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.wchart .wlab-over { fill: var(--fg); }

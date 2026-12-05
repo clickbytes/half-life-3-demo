@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var HL3 = window.HL3 = window.HL3 || {};
-  var VIEWS = ['clock', 'candidates', 'where', 'beyond', 'lab', 'footer'];
+  var VIEWS = ['clock', 'candidates', 'where', 'beyond', 'windows', 'lab', 'footer'];
 
   function guard(name) {
     try { if (HL3[name] && HL3[name].render) HL3[name].render(); } catch (e) { if (window.console) console.error(name, e); }
