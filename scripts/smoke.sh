@@ -70,9 +70,12 @@ probe = r"""
         ['en', 'pl'].forEach(function (l) {
           window.HL3.i18n.set(l);
           [inn, out].forEach(function (r) {
-            window.HL3.card.open(r.class_id);
             var row = document.querySelector('#windows .wrow');
-            if (row) { row.focus(); row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); }
+            if (!row) throw new Error(l + ' missing clock row');
+            row.focus();
+            row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+            if (!document.getElementById('windows-panel').textContent.trim()) throw new Error(l + ' empty clock panel');
+            window.HL3.card.open(r.class_id);
             var text = document.body.innerText.replace(document.getElementById('smoke').textContent, '');
             (text.match(/\{[a-z_][a-z0-9_]*\}/g) || []).forEach(function (m) { leftovers.push(l + ' ' + m); });
             keys.forEach(function (k) { if (k.indexOf('.') > 0 && new RegExp('(^|\\s)' + k.replace(/\./g, '\\.') + '(\\s|$)').test(text)) leftovers.push(l + ' raw key ' + k); });

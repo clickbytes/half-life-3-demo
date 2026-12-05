@@ -115,7 +115,7 @@
   function unitText(u, v) {
     if (u !== 'y' && u !== 'yr') return u;
     var form = 'other';
-    try { form = new Intl.PluralRules(HL3.i18n.lang()).select(Math.round(v)); } catch (e) { /* default form */ }
+    try { form = new Intl.PluralRules(HL3.i18n.lang()).select(v); } catch (e) { /* default form */ }
     return t('unit.yr.' + form);
   }
   function hlText(x) { return numFmt(x.value) + (x.unc ? ' ± ' + numFmt(+x.unc) : '') + ' ' + unitText(x.unit, x.value); }
