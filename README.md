@@ -4,7 +4,7 @@ A popular-science, interactive website for the clickbytes lab's axis: **the radi
 
 - **Live site:** https://clickbytes.github.io/half-life-3-demo/ (GitHub Pages, built from `main`).
 - **One file:** `python scripts/build.py --offline` writes `dist/half-life-3-demo-offline.html`, which opens without a network.
-- **Brief:** [docs/BRIEF.md](docs/BRIEF.md). **Stack:** [docs/STACK.md](docs/STACK.md).
+- **Brief:** [docs/BRIEF.md](docs/BRIEF.md). **Stack:** [docs/STACK.md](docs/STACK.md). **Licences of bundled libraries:** [LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md).
 
 Every number on the page comes from a table of the lab at a pinned tag (`src/data/data.js`; provenance in the page footer). The bomb-pulse curve is schematic and labelled so.
 
