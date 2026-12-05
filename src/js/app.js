@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var HL3 = window.HL3 = window.HL3 || {};
-  var VIEWS = ['clock', 'candidates', 'where', 'beyond', 'lab', 'footer'];
+  var VIEWS = ['clock', 'card', 'candidates', 'census', 'where', 'beyond', 'windows', 'lab', 'footer'];
 
   function guard(name) {
     try { if (HL3[name] && HL3[name].render) HL3[name].render(); } catch (e) { if (window.console) console.error(name, e); }
@@ -25,15 +25,13 @@
   }
 
   function start() {
+    if (HL3.theme) HL3.theme.init();
     HL3.i18n.init();
     renderAll();
     HL3.i18n.onChange(renderAll);
     nav();
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var f = function () { if (HL3.cube) HL3.cube.refreshColors(); };
-      if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f);
-    }
+    if (HL3.card) HL3.card.start();
+    if (HL3.theme) HL3.theme.onChange(function () { if (HL3.cube) HL3.cube.refreshColors(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

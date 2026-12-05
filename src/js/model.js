@@ -41,9 +41,24 @@
   }
 
   var census = T.census || [];
-  var nature = census.filter(function (r) {
+  var REASONS = ['none-known', 'duplicate', 'laboratory', 'dispersed', 'other'];
+  function inSpine(r) {
     return r.is_structure === 'yes' && !r.duplicate_of && !/^none known/i.test(r.structure || '');
-  });
+  }
+  // Why a row is outside the spine: first match of VIEWS-0.2 section 2.1; null for the nature set.
+  function outsideReason(r) {
+    if (inSpine(r)) return null;
+    if (/^none known/i.test(r.structure || '')) return 'none-known';
+    if (r.duplicate_of) return 'duplicate';
+    if (/^laboratory/i.test(r.setting || '')) return 'laboratory';
+    if (r.organization === 'dispersed-molecules') return 'dispersed';
+    return 'other';
+  }
+  var nature = census.filter(inSpine);
+  var outside = census.filter(function (r) { return !inSpine(r); });
+  var reasonCounts = {};
+  REASONS.forEach(function (k) { reasonCounts[k] = 0; });
+  outside.forEach(function (r) { reasonCounts[outsideReason(r)]++; });
   nature.forEach(function (r) { r._g = groupOf(r); });
   var byId = {};
   census.forEach(function (r) { byId[r.class_id] = r; if (!r._g) r._g = groupOf(r); });
@@ -58,6 +73,8 @@
     n_na: count('not-applicable'),
     n_offset: nature.filter(function (r) { return ['older', 'younger', 'equal'].indexOf(r.offset_code) >= 0; }).length,
     n_poi: (T.census_poi || []).length,
+    n_rows: census.length,
+    n_outside: outside.length,
     n_classes: census.filter(function (r) { return !/^none known/i.test(r.structure || ''); }).length
   };
 
@@ -75,7 +92,7 @@
   }
 
   function cssVar(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'currentColor';
   }
 
   function doiOf(s) {
@@ -84,7 +101,7 @@
   }
 
   HL3.model = {
-    data: D, nature: nature, byId: byId, counts: counts,
+    data: D, nature: nature, outside: outside, census: census, REASONS: REASONS, reasonCounts: reasonCounts, outsideReason: outsideReason, byId: byId, counts: counts,
     GROUPS: GROUPS, ORGS: ORGS, RELS: RELS, STATUSES: STATUSES,
     groupOf: groupOf, statusKey: statusKey, relKey: relKey, orgKey: orgKey, groupKey: groupKey,
     fmt: fmt, cssVar: cssVar, doiOf: doiOf,

@@ -29,6 +29,8 @@ jobs:
         run: |
           python scripts/check_spine.py
           python -m unittest discover tests
+      - name: Palette contrast and colour-blind distance (#16)
+        run: python scripts/palette_check.py
       - name: Headless browser smoke test
         run: bash scripts/smoke.sh
       - name: Library smoke test (headless Chromium)

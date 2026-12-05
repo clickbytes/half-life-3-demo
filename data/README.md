@@ -32,3 +32,4 @@ with `#` are ignored as data. A missing column or a value outside the lists abov
 ## Notes on tables
 
 - `laser.csv`: Yeman et al. (Radiocarbon 62, 2020; online 2019; doi:10.1017/rdc.2019.139) was read at abstract level and gives no spot size or precision, so it is not a row. Welte et al. 2016 is carbonate, abstract level; Minamitani et al. 2023 is organic, full text.
+- `clocks.csv`: one row per method. `method_id` is the stable key the page and `src/js/texts.js` use (`clocks.method.<id>`, `clocks.material.<id>`, `clocks.cannot.<id>`); `method` is the label as read. A blank `window_from` means the younger end was not read, and the page draws only the older end.
