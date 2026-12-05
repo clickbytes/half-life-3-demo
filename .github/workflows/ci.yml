@@ -31,3 +31,5 @@ jobs:
           python -m unittest discover tests
       - name: Headless browser smoke test
         run: bash scripts/smoke.sh
+      - name: Library smoke test (headless Chromium)
+        run: bash scripts/smoke_libs.sh
