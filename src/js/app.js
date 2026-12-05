@@ -25,15 +25,12 @@
   }
 
   function start() {
+    if (HL3.theme) HL3.theme.init();
     HL3.i18n.init();
     renderAll();
     HL3.i18n.onChange(renderAll);
     nav();
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var f = function () { if (HL3.cube) HL3.cube.refreshColors(); };
-      if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f);
-    }
+    if (HL3.theme) HL3.theme.onChange(function () { if (HL3.cube) HL3.cube.refreshColors(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
