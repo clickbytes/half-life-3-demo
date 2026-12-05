@@ -1,0 +1,30 @@
+# Local data tables
+
+Tables in `data/*.csv` hold values that live in this repository (clocks, pools, the radiocarbon
+history strip). They are checked by `validate_local()` in `scripts/build_data.py`, which runs in
+`python scripts/build_data.py` and `--check` (gate G1 in WORKFLOW.md).
+
+## Schema
+
+One row per value. Every table has these columns, in addition to its own:
+
+| Column | Allowed values |
+|---|---|
+| `status` | `read`, `approximate`, `unverified` |
+| `reading_level` | `full-text`, `abstract`, `bibliographic` |
+| `source` | where the value was read (recommended) |
+
+A row with `status` other than `read` must not be rendered. The build fails if such a row is in a
+table that is rendered.
+
+## Tables that are not rendered
+
+A table that keeps unverified or approximate rows as working notes declares it in a leading
+comment line of the CSV:
+
+```
+# rendered: false
+```
+
+Such a table may contain any allowed `status`, but must never be read by the page. Lines starting
+with `#` are ignored as data. A missing column or a value outside the lists above always fails.
