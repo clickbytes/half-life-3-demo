@@ -27,6 +27,7 @@ SOURCES = {
     "half-life-3": {
         "repo": "clickbytes/half-life-3",
         "tag": "v0.6.0",
+        "commit": "936882225bd84188900f2a7034e161a35d79754c",  # the tag's commit, pinned so the check needs no API call
         "files": ["data/census.csv", "data/census-ranking.csv", "data/census-poi.csv",
                   "data/suspects.csv", "data/bomb-profiles.csv", "data/exchange.csv"],
     },
@@ -58,7 +59,7 @@ def table(raw):
 def render():
     data = {"provenance": [], "tables": {}}
     for name, src in SOURCES.items():
-        commit = commit_of(src["repo"], src["tag"])
+        commit = src.get("commit") or commit_of(src["repo"], src["tag"])
         for path in src["files"]:
             raw = fetch(src["repo"], src["tag"], path)
             key = Path(path).stem.replace("-", "_")
