@@ -1,0 +1,12 @@
+# rendered: false
+# Working notes: window values not yet read from a source. Never shown on the page.
+method,window_from,window_to,window_unit,cannot_see,candidate_source,source,reading_level,status
+7Be,days,~1 y,,Anything older than about a year,"Lal, Encyclopedia of Quaternary Science (not opened)",docs/research/2026-12-05/timelines.md Part 1,bibliographic,unverified
+137Cs (marker),1954,present,calendar,Nothing before 1952-54; blurred where sediment is mixed,not opened,timelines.md,bibliographic,unverified
+210Pb,1,150,y,Needs steady inputs and no mixing,"Appleby & Oldfield 1983, doi:10.1007/BF00028424 (abstract not readable). A preprint abstract (doi:10.21203/rs.3.rs-6205496/v1) says 5 to 100 years",timelines.md,bibliographic,unverified
+36Cl,50,1500,ky,Chlorine is mobile; water ages model-dependent,"Zreda & Phillips 1995, doi:10.1016/0169-555X(95)00055-9 (abstract not readable)",timelines.md,bibliographic,unverified
+10Be,1,10000,ky,Saturates; gives exposure age,"Gosse & Phillips 2001, doi:10.1016/S0277-3791(00)00171-2 (not readable). Scholz-era review doi:10.3285/eg.57.1-2.7 abstract: few hundred y to tens of Myr, all cosmogenic nuclides",timelines.md,abstract,approximate
+26Al/10Be burial,0.1,5,My,Needs deep fast burial and prior exposure,"Granger 2014, doi:10.1016/B978-0-08-095975-7.01208-0 (not readable)",timelines.md,bibliographic,unverified
+40Ar/39Ar,10,4500000,ky,Argon loss resets; dates cooling,"Renne et al. 1998, doi:10.1016/S0009-2541(97)00159-9 (not readable)",timelines.md,bibliographic,unverified
+U-Pb (238U),1000,4400000,ky,Dates the crystal; lead loss and inheritance,"Schoene 2014, doi:10.1016/B978-0-08-095975-7.00310-7 (not readable). Wilde et al. 2001, doi:10.1038/35051550 abstract (read): zircon 4404 +/- 8 Myr",timelines.md,abstract,approximate
+amino-acid racemization,1,1000,ky,Temperature-dependent; needs local calibration,"Wehmiller (not found); Dating the Paleolithic, PNAS 2022, doi:10.1073/pnas.2109324119 (not readable)",timelines.md,bibliographic,unverified
