@@ -91,7 +91,7 @@ window.HL3_TEXTS = {
     "foot.schematic": "Krzywa impulsu bombowego jest schematyczna: pokazuje kształt, nie zmierzone wartości. Zmierzonej krzywej (Hua i in.) tu nie odtwarzamy.",
     "foot.coords": "Współrzędne miejsc są przybliżone.",
     "foot.trademark": "„Half-Life” jest znakiem towarowym Valve Corporation. Projekt nie jest powiązany z Valve ani przez nią wspierany; nazwa to gra słów: po angielsku „half-life” to okres półtrwania.",
-    "foot.licence": "Tekst i kod strony nie mają jeszcze licencji: wszelkie prawa zastrzeżone. Dołączone biblioteki i dane mapy mają własne licencje (D3, TopoJSON: ISC; three.js: MIT; Natural Earth: domena publiczna).",
+    "foot.licence": "Teksty i dane: CC-BY-4.0. Kod: MIT (zob. LICENSES/). Dołączone biblioteki i dane mapy mają własne licencje (D3, TopoJSON: ISC; three.js: MIT; Natural Earth: domena publiczna). Dane związków z PubChem, NCBI/NLM.",
     "foot.updated": "Dane z half-life-3 {tag}.",
     "site.from": "z badań clickbytes half-life-3"
   },
@@ -186,7 +186,7 @@ window.HL3_TEXTS = {
     "foot.schematic": "The bomb-pulse curve is schematic: it shows the shape, not measured values. The measured curve (Hua et al.) is not reproduced here.",
     "foot.coords": "Site coordinates are approximate.",
     "foot.trademark": "“Half-Life” is a trademark of Valve Corporation. This project is not affiliated with or endorsed by Valve; the name is a pun on radioactive half-life.",
-    "foot.licence": "The site’s own text and code have no licence yet: all rights reserved. Bundled libraries and map data keep their own licences (D3, TopoJSON: ISC; three.js: MIT; Natural Earth: public domain).",
+    "foot.licence": "Texts and data: CC-BY-4.0. Code: MIT (see LICENSES/). Bundled libraries and map data keep their own licences (D3, TopoJSON: ISC; three.js: MIT; Natural Earth: public domain). Compound data from PubChem, NCBI/NLM.",
     "foot.updated": "Data from half-life-3 {tag}.",
     "site.from": "from the clickbytes half-life-3 research"
   }
