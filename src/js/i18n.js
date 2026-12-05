@@ -163,9 +163,17 @@
     if (s == null) s = dict('en')[key];
     if (s == null) s = UI[lang][key];
     if (s == null) s = key;
-    if (vars) s = String(s).replace(/\{(\w+)\}/g, function (m, n) { return vars[n] != null ? vars[n] : m; });
+    s = String(s).replace(/\{(\w+)\}/g, function (m, n) {
+      var v = vars && vars[n] != null ? vars[n] : globals[n];
+      if (typeof v === 'function') v = v();
+      return v != null ? v : m;
+    });
     return s;
   }
+
+  // page-wide placeholder values (functions are called at render time, in the current language)
+  var globals = {};
+  function vars(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) globals[k] = o[k]; }
 
   function t(key, vars) { return th(key, vars).replace(/<[^>]*>/g, ''); }
 
@@ -226,5 +234,5 @@
   HL3.t = t;
   HL3.th = th;
   HL3.h = h;
-  HL3.i18n = { init: init, set: set, apply: apply, lang: function () { return lang; }, onChange: function (f) { listeners.push(f); } };
+  HL3.i18n = { init: init, set: set, apply: apply, vars: vars, lang: function () { return lang; }, onChange: function (f) { listeners.push(f); } };
 })();
