@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Data matches its pinned sources
         run: python scripts/build_data.py --check
+      - name: Unit tests (gate G1)
+        run: python -m unittest discover -s tests
       - name: JavaScript syntax
         run: for f in src/js/*.js; do node --check "$f"; done
       - name: Banned phrases in texts

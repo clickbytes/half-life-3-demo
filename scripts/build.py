@@ -28,6 +28,19 @@ CDN = {
     "world": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json",
 }
 PINS = ROOT / "scripts" / "pins.txt"
+# Licence notices prepended to each library inlined by --offline: (name, version, licence).
+NOTICES = {
+    "d3": ("D3", "7.9.0", "ISC"),
+    "topojson": ("topojson-client", "3.1.0", "ISC"),
+    "three": ("three.js", "0.147.0", "MIT"),
+    "orbit": ("three.js OrbitControls", "0.147.0", "MIT"),
+}
+WORLD_NOTICE = "/*! world-atlas 2.0.2 — ISC; Natural Earth data — public domain */"
+
+
+def notice(name):
+    lib, version, licence = NOTICES[name]
+    return "/*! %s %s — %s — %s */\n" % (lib, version, licence, CDN[name])
 
 
 def get(url):
@@ -69,7 +82,7 @@ def cdn_tags(html, offline, pinned):
             return m.group(0)
         if offline:
             code = get(url).decode("utf-8").replace("</script", "<\\/script")
-            return "<script>/* %s */\n%s\n</script>" % (url, code)
+            return "<script>%s/* %s */\n%s\n</script>" % (notice(name), url, code)
         integrity = pinned.get(url)
         attr = ' integrity="%s" crossorigin="anonymous"' % integrity if integrity else ""
         return '<script src="%s"%s></script>' % (url, attr)
@@ -77,7 +90,7 @@ def cdn_tags(html, offline, pinned):
     world = get(CDN["world"]).decode("utf-8") if offline else ""
     marker = "<!--WORLD-->"
     if offline:
-        html = html.replace(marker, "<script>window.HL3_WORLD = %s;</script>" % world)
+        html = html.replace(marker, "<script>%s\nwindow.HL3_WORLD = %s;</script>" % (WORLD_NOTICE, world))
     else:
         html = html.replace(marker, '<script>window.HL3_WORLD_URL = "%s";</script>' % CDN["world"])
     return html
