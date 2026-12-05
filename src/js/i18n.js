@@ -1,0 +1,107 @@
+/* i18n: t(), language toggle, re-render hooks, tiny DOM helper */
+(function () {
+  'use strict';
+  var HL3 = window.HL3 = window.HL3 || {};
+  var KEY = 'hl3-lang';
+  var lang = 'en';
+  var listeners = [];
+
+  // UI strings that are not in the specification's key list (texts.js wins when it defines them).
+  var UI = {
+    en: {
+      'ui.skip': 'Skip to content', 'ui.all': 'All', 'ui.filter_rel': 'Relation to life',
+      'ui.filter_status': 'Radiocarbon status', 'ui.show_all': 'Show all', 'ui.show_top': 'Show top 15',
+      'ui.life_limit': 'Detection limit for life', 'ui.group': 'Setting', 'ui.close_panel': 'Close',
+      'ui.cell_classes': 'Classes in this cell', 'ui.no_classes': 'No classes in this cell.',
+      'ui.year': 'Year', 'ui.age': 'Apparent age (years)', 'ui.sites': 'Sites',
+      'ui.site_kind': 'Kind', 'ui.site_classes': 'Census classes', 'ui.site_suspects': 'Suspects',
+      'ui.none': 'none', 'ui.map_fail': 'The world map could not be loaded; the sites are listed below.',
+      'ui.lib_fail': 'A chart library could not be loaded (no network?).', 'ui.rank_cost': 'GBP',
+      'ui.table': 'Table', 'ui.prov_table': 'Table', 'ui.prov_repo': 'Repository@tag',
+      'ui.prov_commit': 'Commit', 'ui.prov_sha': 'sha256', 'ui.prov_link': 'Link', 'ui.cube_hint': 'Drag to rotate, scroll to zoom, click a sphere for its card. The grid above has the same data.',
+      'ui.view_grid': '2D grid', 'ui.pool_axis': 'F¹⁴C of the source pool', 'ui.count': 'Count', 'ui.offset': 'offset from the pool'
+    },
+    pl: {
+      'ui.skip': 'Przejdź do treści', 'ui.all': 'Wszystkie', 'ui.filter_rel': 'Związek z życiem',
+      'ui.filter_status': 'Status radiowęglowy', 'ui.show_all': 'Pokaż wszystkie', 'ui.show_top': 'Pokaż 15 pierwszych',
+      'ui.life_limit': 'Granica wykrywalności życia', 'ui.group': 'Środowisko', 'ui.close_panel': 'Zamknij',
+      'ui.cell_classes': 'Klasy w tej komórce', 'ui.no_classes': 'Brak klas w tej komórce.',
+      'ui.year': 'Rok', 'ui.age': 'Pozorny wiek (lata)', 'ui.sites': 'Miejsca',
+      'ui.site_kind': 'Rodzaj', 'ui.site_classes': 'Klasy spisu', 'ui.site_suspects': 'Podejrzani',
+      'ui.none': 'brak', 'ui.map_fail': 'Nie udało się wczytać mapy świata; miejsca wypisano poniżej.',
+      'ui.lib_fail': 'Nie udało się wczytać biblioteki wykresów (brak sieci?).', 'ui.rank_cost': 'GBP',
+      'ui.table': 'Tabela', 'ui.prov_table': 'Tabela', 'ui.prov_repo': 'Repozytorium@tag',
+      'ui.prov_commit': 'Commit', 'ui.prov_sha': 'sha256', 'ui.prov_link': 'Odnośnik', 'ui.cube_hint': 'Przeciągnij, by obracać; przewiń, by przybliżyć; kliknij kulę, by zobaczyć kartę. Siatka wyżej ma te same dane.',
+      'ui.view_grid': 'Siatka 2D', 'ui.pool_axis': 'F¹⁴C puli źródłowej', 'ui.count': 'Liczba', 'ui.offset': 'odstęp od puli'
+    }
+  };
+
+  function dict(l) { return (window.HL3_TEXTS && window.HL3_TEXTS[l]) || {}; }
+
+  function th(key, vars) {
+    var s = dict(lang)[key];
+    if (s == null) s = dict('en')[key];
+    if (s == null) s = UI[lang][key];
+    if (s == null) s = key;
+    if (vars) s = String(s).replace(/\{(\w+)\}/g, function (m, n) { return vars[n] != null ? vars[n] : m; });
+    return s;
+  }
+
+  function t(key, vars) { return th(key, vars).replace(/<[^>]*>/g, ''); }
+
+  // h('div', {class:'x', onclick: fn, 'aria-label': 's'}, child, 'text', ...)
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    var k, i, c;
+    for (k in (props || {})) {
+      var v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'text') el.textContent = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k === 'class') el.className = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (i = 2; i < arguments.length; i++) {
+      c = arguments[i];
+      if (c == null || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x != null) el.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+      else el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return el;
+  }
+
+  function apply(root) {
+    root = root || document;
+    var n = root.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < n.length; i++) n[i].innerHTML = th(n[i].getAttribute('data-i18n'));
+    document.documentElement.lang = lang;
+    var title = t('site.title');
+    document.title = title === 'site.title' ? 'The carbon clock' : title;
+    var b = document.querySelectorAll('.lang button');
+    for (i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-lang') === lang ? 'true' : 'false');
+  }
+
+  function set(l) {
+    if (l !== 'pl' && l !== 'en') l = 'en';
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) { /* private mode */ }
+    apply();
+    listeners.forEach(function (f) { try { f(l); } catch (e) { if (window.console) console.error(e); } });
+  }
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) { /* ignore */ }
+    lang = saved || ((navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+    if (lang !== 'pl' && lang !== 'en') lang = 'en';
+    var b = document.querySelectorAll('.lang button');
+    for (var i = 0; i < b.length; i++) b[i].addEventListener('click', function (e) { set(e.currentTarget.getAttribute('data-lang')); });
+    apply();
+  }
+
+  HL3.t = t;
+  HL3.th = th;
+  HL3.h = h;
+  HL3.i18n = { init: init, set: set, apply: apply, lang: function () { return lang; }, onChange: function (f) { listeners.push(f); } };
+})();

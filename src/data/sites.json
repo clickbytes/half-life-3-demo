@@ -1,0 +1,14 @@
+{
+  "note": "Approximate coordinates, for a world map at small scale only. Sources for each site are the census rows and suspect records named in 'classes' and 'suspects'.",
+  "sites": [
+    {"id": "lost-city", "name": "Lost City hydrothermal field and Atlantis Massif", "lat": 30.1, "lon": -42.1, "approx": true, "classes": ["DS01", "DS02", "DS03", "DS04", "DS05"], "suspects": ["S08", "S09", "S10", "S16"], "kind": "vents on serpentinite; lipids of archaea there largely lack radiocarbon"},
+    {"id": "nankai", "name": "Nankai Trough, IODP site C0023", "lat": 32.4, "lon": 134.9, "approx": true, "classes": ["DS11"], "suspects": [], "kind": "deep hot sediment with zones where microbes were undetectable (quantification limit 16 cells per cm3), between zones with life"},
+    {"id": "dallol", "name": "Dallol, Danakil Depression", "lat": 14.2, "lon": 40.3, "approx": true, "classes": [], "suspects": ["S15"], "kind": "hyperacid, salt-saturated ponds where no life was detected by the methods named"},
+    {"id": "kidd-creek", "name": "Kidd Creek mine, Timmins", "lat": 48.7, "lon": -81.4, "approx": true, "classes": ["DS09"], "suspects": ["S17"], "kind": "fracture fluids over a billion years old; radiolytic hydrogen"},
+    {"id": "mponeng", "name": "Mponeng gold mine", "lat": -26.4, "lon": 27.4, "approx": true, "classes": ["DS10"], "suspects": ["S13", "S17"], "kind": "a community living on geologically produced hydrogen and sulfate, 2.8 km down"},
+    {"id": "guaymas", "name": "Guaymas Basin", "lat": 27.0, "lon": -111.4, "approx": true, "classes": ["DS08"], "suspects": [], "kind": "hydrothermal petroleum, radiocarbon ages of thousands of years"},
+    {"id": "vostok", "name": "Lake Vostok accretion ice", "lat": -78.5, "lon": 106.8, "approx": true, "classes": ["AT22"], "suspects": [], "kind": "ice frozen from a subglacial lake"},
+    {"id": "pitch-lake", "name": "Pitch Lake, Trinidad", "lat": 10.2, "lon": -61.6, "approx": true, "classes": ["GP05"], "suspects": [], "kind": "water droplets inside natural asphalt, inhabited by microbes living on dead carbon"},
+    {"id": "movile", "name": "Movile Cave", "lat": 43.8, "lon": 28.6, "approx": true, "classes": ["GP07"], "suspects": [], "kind": "cave mats living on old inorganic carbon"}
+  ]
+}
