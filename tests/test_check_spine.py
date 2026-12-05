@@ -28,6 +28,16 @@ class Spine(unittest.TestCase):
     def test_unknown_in_sites_fails(self):
         self.assertEqual([c for _, c in check_spine.check(fixture(site_class="XX02"))], ["XX02"])
 
+    def test_unknown_duplicate_of_fails(self):
+        d = fixture()
+        d["tables"]["census"].append({"class_id": "DS02", "duplicate_of": "XX03"})
+        self.assertEqual([c for _, c in check_spine.check(d)], ["XX03"])
+
+    def test_repeated_class_id_fails(self):
+        d = fixture()
+        d["tables"]["census"].append({"class_id": "DS01"})
+        self.assertEqual(len(check_spine.check(d)), 1)
+
     def test_real_data_passes(self):
         data = check_spine.load_data_js(ROOT / "src/data/data.js")
         self.assertEqual(check_spine.check(data), [])

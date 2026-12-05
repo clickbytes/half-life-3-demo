@@ -171,3 +171,10 @@ img, svg, canvas { max-width: 100%; }
 #bomb-chart { position: relative; overflow: hidden; }
 .sr-only { white-space: normal; }
 .from{margin:.1rem 0 0;font-size:.8rem;opacity:.75}
+
+.badge { display: inline-block; font-size: .85rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+.badge.out { border-style: dashed; }
+.badge-line p { margin: 0 0 6px; }
+#census-all > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+table.data { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.data th, table.data td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
