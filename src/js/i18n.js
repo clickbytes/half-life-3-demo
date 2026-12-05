@@ -9,6 +9,17 @@
   // UI strings that are not in the specification's key list (texts.js wins when it defines them).
   var UI = {
     en: {
+      'card.in_spine': 'In the {n_nature} natural structures', 'card.badge_outside': 'Outside the {n_nature} natural structures',
+      'reason.none_known': 'None known', 'reason.duplicate': 'Duplicate', 'reason.laboratory': 'Laboratory reference', 'reason.dispersed': 'Dispersed molecules', 'reason.other': 'Other',
+      'card.reason.none_known': 'The census found no structure of this kind in nature.',
+      'card.reason.duplicate': 'The same structure is counted under {dup} ({dup_structure}).',
+      'card.reason.laboratory': 'A laboratory reference, not a structure found in nature.',
+      'card.reason.dispersed': 'Loose molecules, kept as a reference, not an organised structure.',
+      'card.reason.other': 'Outside the natural structures for another reason; see the notes.',
+      'card.permalink': 'Copy link to this card', 'card.copied': 'Link copied.', 'card.unknown': 'No census row {id}.',
+      'census.title': 'All {n_rows} census rows', 'census.lead': 'The census has {n_rows} rows: {n_nature} natural structures and {n_outside} others. Every row opens a card.',
+      'census.filter': 'Show', 'census.filter_all': 'All rows', 'census.filter_spine': 'Natural structures ({n})', 'census.filter_reason': '{label} ({n})',
+      'census.cols.id': 'Class', 'census.cols.structure': 'Structure', 'census.cols.group': 'Setting group', 'census.cols.status': 'Status', 'census.cols.place': 'Place',
       'ui.skip': 'Skip to content', 'ui.all': 'All', 'ui.filter_rel': 'Relation to life',
       'ui.filter_status': 'Radiocarbon status', 'ui.show_all': 'Show all', 'ui.show_top': 'Show top 15',
       'ui.life_limit': 'Detection limit for life', 'ui.group': 'Setting', 'ui.close_panel': 'Close',
@@ -22,6 +33,17 @@
       'ui.view_grid': '2D grid', 'ui.pool_axis': 'F¹⁴C of the source pool', 'ui.count': 'Count', 'ui.offset': 'offset from the pool'
     },
     pl: {
+      'card.in_spine': 'Wśród {n_nature} struktur naturalnych', 'card.badge_outside': 'Poza {n_nature} strukturami naturalnymi',
+      'reason.none_known': 'Nieznane', 'reason.duplicate': 'Duplikat', 'reason.laboratory': 'Wzorzec laboratoryjny', 'reason.dispersed': 'Cząsteczki rozproszone', 'reason.other': 'Inne',
+      'card.reason.none_known': 'Spis nie znalazł w przyrodzie struktury tego rodzaju.',
+      'card.reason.duplicate': 'Ta sama struktura jest liczona jako {dup} ({dup_structure}).',
+      'card.reason.laboratory': 'Wzorzec laboratoryjny, nie struktura znaleziona w przyrodzie.',
+      'card.reason.dispersed': 'Luźne cząsteczki, trzymane jako wzorzec, nie uporządkowana struktura.',
+      'card.reason.other': 'Poza strukturami naturalnymi z innego powodu; zob. uwagi.',
+      'card.permalink': 'Kopiuj link do tej karty', 'card.copied': 'Skopiowano link.', 'card.unknown': 'Brak wiersza spisu {id}.',
+      'census.title': 'Wszystkie wiersze spisu ({n_rows})', 'census.lead': 'Spis ma {n_rows} wierszy: {n_nature} struktur naturalnych i {n_outside} innych. Każdy wiersz otwiera kartę.',
+      'census.filter': 'Pokaż', 'census.filter_all': 'Wszystkie wiersze', 'census.filter_spine': 'Struktury naturalne ({n})', 'census.filter_reason': '{label} ({n})',
+      'census.cols.id': 'Klasa', 'census.cols.structure': 'Struktura', 'census.cols.group': 'Grupa środowisk', 'census.cols.status': 'Status', 'census.cols.place': 'Miejsce',
       'ui.skip': 'Przejdź do treści', 'ui.all': 'Wszystkie', 'ui.filter_rel': 'Związek z życiem',
       'ui.filter_status': 'Status radiowęglowy', 'ui.show_all': 'Pokaż wszystkie', 'ui.show_top': 'Pokaż 15 pierwszych',
       'ui.life_limit': 'Granica wykrywalności życia', 'ui.group': 'Środowisko', 'ui.close_panel': 'Zamknij',

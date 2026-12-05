@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var HL3 = window.HL3 = window.HL3 || {};
-  var VIEWS = ['clock', 'candidates', 'where', 'beyond', 'lab', 'footer'];
+  var VIEWS = ['clock', 'card', 'candidates', 'census', 'where', 'beyond', 'lab', 'footer'];
 
   function guard(name) {
     try { if (HL3[name] && HL3[name].render) HL3[name].render(); } catch (e) { if (window.console) console.error(name, e); }
@@ -29,6 +29,7 @@
     renderAll();
     HL3.i18n.onChange(renderAll);
     nav();
+    if (HL3.card) HL3.card.start();
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
       var f = function () { if (HL3.cube) HL3.cube.refreshColors(); };

@@ -41,6 +41,28 @@ probe = r"""
         if (site) site.click();
         var panel = document.getElementById('site-panel');
         steps.sitePanel = !!panel && !panel.hidden;
+        // cards: open one outside the 97 through the deep link, check badge, Esc, and every row
+        var M = window.HL3.model, out = M.outside[0], inn = M.nature[0];
+        steps.outsideId = !!out;
+        window.HL3.card.close();
+        location.hash = '#card=' + out.class_id;
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+        var b = document.querySelector('.modal [data-badge="outside"]');
+        steps.deepLinkBadge = !!b && b.getAttribute('data-reason') === M.outsideReason(out) &&
+          document.getElementById('card-title').textContent.indexOf(out.class_id) === 0 && location.hash === '#card=' + out.class_id;
+        document.querySelector('#card-close').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        steps.escClears = document.querySelector('.backdrop').hidden && location.hash === '';
+        var allOk = true;
+        M.census.forEach(function (r) {
+          window.HL3.card.open(r.class_id);
+          var out2 = !!document.querySelector('.modal [data-badge="outside"]');
+          if (document.getElementById('card-title').textContent.indexOf(r.class_id) !== 0 || out2 !== (M.outsideReason(r) !== null)) allOk = false;
+        });
+        window.HL3.card.close();
+        steps.allCards = allOk;
+        window.HL3.card.open('XX99');
+        steps.unknownIgnored = document.querySelector('.backdrop').hidden;
+        steps.indexRows = document.querySelectorAll('#census-table tbody tr').length === M.census.length;
       } catch (e) { errors.push('probe: ' + e.message); }
       setTimeout(done, 500);
     }, 3000);
@@ -61,7 +83,7 @@ if not m or not m.group(1).strip():
     sys.exit("smoke: no result written (page did not finish loading)")
 r = json.loads(html.unescape(m.group(1)))
 print("smoke:", json.dumps(r))
-need = ["cell", "cellSelected", "site", "sitePanel"]
+need = ["cell", "cellSelected", "site", "sitePanel", "outsideId", "deepLinkBadge", "escClears", "allCards", "unknownIgnored", "indexRows"]
 bad = [k for k in need if not r["steps"].get(k)]
 if r["errors"] or bad:
     sys.exit("smoke: FAIL errors=%s missing=%s" % (r["errors"], bad))
