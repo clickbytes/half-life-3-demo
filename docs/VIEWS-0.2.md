@@ -93,7 +93,7 @@ On load and `hashchange`, a known id opens its card; an unknown one only announc
 
 ### 3.1 Columns the UI reads (half-life-3 `data/lenses.csv`, v0.7.0)
 
-These follow half-life-3#11; its draft (branch `research/lenses`, 56 rows) uses them.
+Import the released CSV under `tables.lenses`. Pin all half-life-3 inputs to commit `742004da3eedbb578716c27d95865fe6c097e6c3`, label them `v0.7.0` in provenance and hash the original bytes. The lens CSV has SHA-256 `5b4186079d8c169d6f5ca6db7413dd3c6b58f9ba5392cb54db219b199994faa8`. All six previously imported CSVs have identical bytes at v0.6.0 and v0.7.0. [Released lens rows](https://github.com/clickbytes/half-life-3/blob/742004da3eedbb578716c27d95865fe6c097e6c3/data/lenses.csv) · [Changes between pins](https://github.com/clickbytes/half-life-3/compare/v0.6.0...v0.7.0)
 
 | Column | Values | Used in |
 |---|---|---|
@@ -104,24 +104,27 @@ These follow half-life-3#11; its draft (branch `research/lenses`, 56 rows) uses 
 | `doi` | `10.…` | card link `https://doi.org/…` |
 | `first_author_year` | "Author YYYY" | card, matrix |
 | `reading_level` | `A`, `B` | state |
-| `counted` | `yes`, `no` (G3) | state |
+| `counted` | `yes`, `no` (upstream coding flag) | combine with level and material under §3.2 |
+| `material` | `own`, `host` | distinguish a class's own material from a surrounding mineral or fluid |
 | `notes` | text (EN) | card, collapsed |
-| `method` *(optional, proposed)* | §4.1 `method_id`s separated by `;`, on `other-clocks` rows | §4.2 links |
+| `method` | semicolon-separated clock names, possibly empty | §4.2 links |
 
-The orchestrator requests `method` on half-life-3#11 before 0.7.0 closes. Molecular complexity is not a lens (a debated proposal, in `#beyond`).
+Require all twelve columns. Preserve the strings for provenance, including `counted=yes` on bibliographic and host rows. Validate at the import boundary in `scripts/build_data.py` during both generation and `--check`. Reject unresolved class IDs, unknown vocabulary, blank or malformed DOIs (full match `10\.\d{4,9}/\S+`) and a method on a lens other than `other-clocks`. Map the released method names to local clock IDs after splitting on `;` and trimming. For this release the mapping is `210Pb → 210pb`, `137Cs → 137cs`, `3H → 3h`, `U-Th → 230th-u`, `36Cl → 36cl`, `noble-gas → noble-gas` and `AAR → aar`. An empty method yields no clock link. Molecular complexity stays in `#beyond`.
 
-`validate_lenses()` in `build_data.py` fails the build on a missing column, a value outside these lists, a `class_id` not in the census, or a DOI not matching `^10\.\d{4,9}/\S+$`. It also enforces **G3 at the boundary**: two `counted = yes` rows with the same `class_id` and `doi` in different lenses fail, unless the pair is on the allow-list in `tests/test_lenses.py`. The list starts empty, and each entry needs the orchestrator's review.
+**G3.** Group rows marked `counted=yes` by class and case-insensitive DOI. Reject a group spanning different lenses unless the specific class, DOI and pair of lenses have been reviewed as distinct measurements. The sole released exception is SP12, DOI `10.1038/s41550-024-02472-9`, for `pathway-isotopes` and `chirality`. Glavin et al. report nitrogen isotope enrichment and enantiomer proportions independently. Their distribution inventory stays uncounted. Test that changing its flag to `yes` fails even for this same class and DOI. Also test that counting GP03's mirror chirality row fails, and that reuse of a DOI for different classes in the same lens succeeds. [Glavin et al., abstract and Extended Data Tables 1 and 4](https://doi.org/10.1038/s41550-024-02472-9) · [Upstream coding decisions and review](https://github.com/clickbytes/half-life-3/blob/742004da3eedbb578716c27d95865fe6c097e6c3/docs/searches/I-0007-lenses-coding.md)
 
 ### 3.2 States per class and lens
 
 | State | Rule | Shown | Key |
 |---|---|---|---|
-| `a` | some row has `reading_level = A` and `counted = yes` | ◆ A | `lens.state.a` |
-| `a-uncounted` | rows at A, none counted | ◇ A | `lens.state.a_uncounted` |
+| `a` | at least one row has `reading_level = A`, `counted = yes` and `material = own` together | ◆ A | `lens.state.a` |
+| `a-uncounted` | at least one A row and no row meets all three conditions above | ◇ A | `lens.state.a_uncounted` |
 | `b` | B rows only | ◇ B | `lens.state.b` |
 | `none` | no row | – | `lens.state.none` |
 
-Glyphs are drawn in `--fg`, never colour-coded. **G2:** level B is its own state; it is never counted, and its label never says "measured" ("zmierzono"). `k_A(class)` is the number of lenses in state `a`. Such lenses are independent, because `counted = no` already marks the copies of one result (G3).
+Glyphs use `--fg`. Evaluate the states in table order. Level A means the result was read in the abstract or full text. Level B means a bibliographic match only. G2 excludes B from `k_A`, even when the CSV marks the row `counted=yes`. `k_A(class)` is the number of distinct lenses in state `a`. Host phases, reviews, inventories and copies of an existing result may all contribute to `a-uncounted`. Card labels for inclusion in the recount use the same three conditions as the matrix.
+
+Test all four states at the released pin. GP06/labels is `a` with two qualifying rows in a single lens, FW15/other-clocks is `a-uncounted` (host calcite), FW16/other-clocks is `b` despite its flag, and GP06/chirality is `none`. For a mixed cell, DS20/distribution has A/no and B/yes rows and is `a-uncounted`.
 
 ### 3.3 Recount panel
 
@@ -131,22 +134,31 @@ It counts all five lenses whatever is toggled, so it can match half-life-3. Unde
 
 Below it: `lens.recount_text`, `lens.b_note`, and `lens.absence` (a missing row means not found in one search pass, not unmeasured).
 
-On the draft, 12 classes have rows in two or more lenses (5 in the spine); only GP06 (spine) and SP03 (outside) have `k_A` = 2. The test pins the v0.7.0 figures, citing where half-life-3 states them (I-0007).
+At the released pin, apply §2.1 to the census and group distinct lenses within each class. The first two metrics count coverage at any level, including host and uncounted rows. The last two use only the eligible own-material A rows. These values are test fixtures. The page computes them from the imported rows.
 
-`HL3.lenses.recount()` returns `{any, two_any, one_a, two_a: {in, out, all, ids}, b_rows, b_classes}`; `scripts/lens_recount.py` computes it from the CSVs.
+| Metric | In spine | Outside | All |
+|---|---:|---:|---:|
+| `any` | 19 | 7 | 26 |
+| `two_any` | 5 | 7 | 12 |
+| `one_a` | 9 | 5 | 14 |
+| `two_a` | 2 (GP06, SP12) | 1 (SP03) | 3 |
+
+The table has 56 rows, of which 46 are A and 10 are B. Its 10 B rows cover 10 distinct classes, including classes that also have A rows. As a sensitivity check, including host phases would give 11 in the spine and 6 outside for `one_a`. The two-or-more IDs stay the same. [Published own- and host-material counts](https://github.com/clickbytes/half-life-3/blob/742004da3eedbb578716c27d95865fe6c097e6c3/data/lenses-summary.csv) · [I-0007 result and decision](https://github.com/clickbytes/half-life-3/blob/742004da3eedbb578716c27d95865fe6c097e6c3/iterations/I-0007.md#result)
+
+`HL3.lenses.recount()` returns an object with `any`, `two_any`, `one_a`, `two_a`, `b_rows` and `b_classes`. Each of the four metrics has integer `in`, `out` and `all` plus `ids: {in, out, all}`, three sorted arrays of class IDs. Both B fields are integers. `scripts/lens_recount.py` computes the same JSON independently from the pinned census and lens CSVs. Compare the whole Python object with the browser result before and after toggling. Assert the fixture counts and both sets of `two_a` IDs separately in Python.
 
 ### 3.4 Toggles and views
 
 A subsection of `#candidates`, between the grid/cube and the census index, holds `lens.title`, `lens.lead`, the recount panel and the matrix; without `tables.lenses` it shows only `lens.no_data` and no toggles.
 
 - **Toolbar:** the group `lens.toggle_label` holds five `aria-pressed` buttons `lens.name.*` and `lens.clear`; all start off.
-- **Grid:** with a lens on, cells add "◆ k" (classes with a selected lens in state `a`) and "◇ m" (selected-lens rows, none in state `a`); `aria-label` appends `lens.cell_label`. `lens.grid_note` counts lens classes outside the spine.
+- **Grid:** with a lens on, cells add "◆ k" (classes with a selected lens in state `a`) and "◇ m" (classes with rows in any selected lens and no selected lens in state `a`); `aria-label` appends `lens.cell_label`. `lens.grid_note` counts lens classes outside the spine.
 - **Class list:** one chip (glyph, lens name) per selected lens with rows, opening the card at that lens.
 - **Cube:** classes without selected-lens rows drop to opacity 0.2; each selected lens in state `a` adds a wireframe shell (radius 1.6×, `--fg`, at most two); tooltips name the states.
 - **Matrix:** `<details open>` headed `lens.matrix_title`, one row per class with any row.
   - Columns: class button, place (spine or reason), the five lenses, `k_A`. Rows sort by `k_A` (highest first), then `class_id`.
-  - Each cell is a button (named by lens and state) calling `HL3.card.open(id, opener, {lens})`, which scrolls the card to that lens.
-- **Card section `card.lenses`:** rows by lens: result, object, `lens.says.*`, `first_author_year` with DOI link, `lens.level.*`, `lens.counted.*`, notes collapsed; else `card.no_lenses`.
+  - Each cell is a button (named by lens and state) calling `HL3.card.open(id, opener, {lens})`, which focuses the heading for that lens and scrolls it into view. A cell in state `none` opens the same heading with the search-absence explanation. Closing returns focus to the activating button.
+- **Card section `card.lenses`** groups rows by lens. Each citation shows `object`, `first_author_year` linked to its full DOI, reading level, material and whether it enters the recount. For A, show the result, `lens.says.*` and collapsible source notes. For B, show only bibliographic information, the object, material and its uncounted status. For example, SP11/chirality’s raw result calls it “measured” even though its abstract did not report the chirality result. Use the B label for that row in both languages. A class with no rows shows `card.no_lenses`.
 
 ## 4. The clocks' windows (#19 data, #20 view)
 
@@ -171,7 +183,7 @@ Nav link and heading `windows.title`; texts `windows.lead`, `windows.how_to_read
 - **Axis:** a D3 SVG at container width, one 28 px row per method, sorted by the window's geometric middle. `x = d3.scaleLog().domain([1/365.25, 4.6e9])` in years; ticks 1 d, 1 yr, 10 yr … 1 Gyr and the end, labelled by `fmtAge`. Bars clamp to the domain with an arrow cap where a window goes on; a younger end of 0 reads `windows.to_present`.
 - **Pattern, not colour:** `decay` filled with `--muted`; `marker` outline only; `other` dashed outline; `c14` filled with `--accent` and labelled in bold; `c14-bomb` `--accent` hatched, plus a full-height band (`--accent` at 8%) labelled `windows.bomb_band`.
 - **Interaction:** each row is `<g tabindex="0" role="img" aria-label="…">` (method, window, shown half-life, material, cannot see). Hover or focus fills a detail panel (`aria-live="polite"`) with the `windows.d.*` items, including all three `c14` half-lives with `clocks.role.*` and the source's DOI and level. ArrowUp/ArrowDown move between rows; Enter pins, Esc unpins.
-- **Lens links:** card buttons for classes whose lens rows name this method; without the `method` column, `windows.no_lens_links`.
+- **Lens links:** card buttons for classes whose `other-clocks` rows name this method (§3.1). Link each class once per method and open its clock-lens section with the reading level and material visible. With no matches or no lens table, show `windows.no_lens_links`.
 - **Where radiocarbon is blind:** `windows.blind` names the `dates_organic = yes` methods reaching beyond the older end of `c14`; with none, `windows.blind_none`.
 - **Text alternative:** `table#windows-table` in `<details>` (summary `windows.table_title`; open below 560 px): method, shown half-life ± uncertainty, window, material, cannot see, source with DOI and level.
 - **No data:** `windows.no_data`.
