@@ -2,7 +2,7 @@
 
     python scripts/check_spine.py [path/to/data.js] [path/to/sites.json]
 
-Collected: any `class_id` field in tables other than census, and sites[].classes
+Collected: every census `duplicate_of`, any `class_id` field in tables other than census, and sites[].classes
 (from data.js and from sites.json). Standard library only.
 """
 import json
@@ -21,6 +21,9 @@ def collect(data, sites_json=None):
     """Return (census_ids, refs) where refs is a list of (where, class_id)."""
     census = {r["class_id"] for r in data["tables"].get("census", [])}
     refs = []
+    for i, r in enumerate(data["tables"].get("census", [])):
+        if r.get("duplicate_of"):
+            refs.append((f"tables.census[{i}].duplicate_of", r["duplicate_of"]))
     for name, rows in data["tables"].items():
         if name == "census" or not isinstance(rows, list):
             continue
@@ -36,7 +39,17 @@ def collect(data, sites_json=None):
 
 def check(data, sites_json=None):
     census, refs = collect(data, sites_json)
-    return [(w, c) for w, c in refs if c not in census]
+    bad = [(w, c) for w, c in refs if c not in census]
+    # every census row needs a unique, non-empty id, or its card (#card=<id>) cannot open
+    seen = set()
+    for i, r in enumerate(data["tables"].get("census", [])):
+        cid = r.get("class_id")
+        if not cid:
+            bad.append((f"tables.census[{i}]", "<empty class_id>"))
+        elif cid in seen:
+            bad.append((f"tables.census[{i}]", f"{cid} (duplicate class_id)"))
+        seen.add(cid)
+    return bad
 
 
 def main(argv):
