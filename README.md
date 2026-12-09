@@ -10,4 +10,10 @@ Every number on the page comes from a table of the lab at a pinned tag (`src/dat
 
 "Half-Life" is a trademark of Valve Corporation. This site and the research repositories are not affiliated with Valve; the name is a pun on radioactive half-life.
 
-Licence: texts and data CC-BY-4.0, code MIT (see [LICENSES/](LICENSES/)), as in the lab's research repositories. Third-party libraries: [LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md).
+Licence: public domain (CC0 1.0), see [Licence](#licence) below. Third-party libraries: [LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md).
+
+## Licence
+
+Public domain. Everything written for this project (text, data and code) is dedicated to the public domain under [CC0 1.0](LICENSE): no rights are claimed, and anyone may copy, change and use it for any purpose without asking. Third-party material keeps its own licence; it is listed in [`CREDITS.md`](CREDITS.md) and marked file by file in [`REUSE.toml`](REUSE.toml).
+
+If you think I deserve a contribution, please put my name somewhere in credits list. That should warm my heart <3

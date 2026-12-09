@@ -223,7 +223,7 @@ Nav link and heading `windows.title`; texts `windows.lead`, `windows.how_to_read
 - `beyond.clocks`: no numbers; points to `#windows`.
 - `beyond.chirality`: the caveat.
 - `beyond.complexity`: the caveat; a debated proposal (Marshall 2021), with Hazen 2024's critique and the note that the theory also requires abundance, which Hazen did not test.
-- `foot.licence`: CC-BY-4.0 for texts and data, MIT for code (#13), library licences as now.
+- `foot.licence`: CC0 1.0 for texts, data and code written for the site (#13); the half-life-3 tables and library licences as now.
 
 ## 6. Code layout
 
