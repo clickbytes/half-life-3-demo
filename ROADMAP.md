@@ -27,7 +27,7 @@ The molecular-complexity hypothesis is described as a debated proposal, and is n
 - **The road of precursors** follows fate-of-carbon D-0004. Its statuses come from claims' `shown` marks; biomarkers stay off the road.
 - **Molecules live in the class cards:** which component's carbon to extract, and how many µg of carbon it gives.
 - **Carbon pools** are static until fluxes are read from a source (IPCC AR6 Fig. 5.12).
-- **Licences** follow the lab: CC-BY-4.0 for texts and data, MIT for code, unless the author decides otherwise. PubChem fields are credited to NCBI/NLM.
+- **Licences:** CC0 1.0 for texts, data and code written for the site. The tables taken from half-life-3 and the bundled libraries keep their own licences (see [CREDITS.md](CREDITS.md)). PubChem fields are credited to NCBI/NLM.
 - **Restored from the brief:** the Lost City case file, "what we do not know / how to help", form without material, and the ladder of criteria (as card sections).
 
 ## Versions

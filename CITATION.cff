@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "half-life-3-demo: radiocarbon in the carbon of natural carbon-based structures"
+message: "This is an unpublished popular-science website that has not been peer reviewed. Cite the commit you read."
+type: software
+abstract: >-
+  A popular-science, interactive website on the radiocarbon (14C) of the carbon
+  inside the carbon-based structures found in nature: how old it is, where it
+  came from, how little of it has been measured, and where to look next.
+authors:
+  - given-names: "Paweł"
+    family-names: "Potępa"
+repository-code: "https://github.com/clickbytes/half-life-3-demo"
+license: CC0-1.0
